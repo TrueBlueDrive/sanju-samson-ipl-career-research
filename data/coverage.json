@@ -1,0 +1,20 @@
+{
+  "IPL": {
+    "match_files": 1243,
+    "latest_archive": "2026-05-31",
+    "roster_matches": 190,
+    "last_roster": "2026-05-21"
+  },
+  "T20I": {
+    "match_files": 3697,
+    "latest_archive": "2026-12-21",
+    "roster_matches": 78,
+    "last_roster": "2026-11-01"
+  },
+  "ODI": {
+    "match_files": 2660,
+    "latest_archive": "2026-12-21",
+    "roster_matches": 16,
+    "last_roster": "2023-12-21"
+  }
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the original CricketDream Research study and acknowledge Cricsheet as the data source."
+title: "Sanju Samson IPL career: contextual scoring and match-winning contributions (2013–2026)"
+authors:
+  - name: "CricketDream Research"
+date-released: 2026-12-30
+url: "https://www.cricketdream.in/research/sanju-samson-ipl-career"
+version: "1.0"
+type: dataset

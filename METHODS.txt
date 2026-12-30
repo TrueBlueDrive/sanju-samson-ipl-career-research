@@ -1,0 +1,81 @@
+CricketDream Research: Sanju Samson IPL career (2013–2026).
+Published 30 December 2026. Archive snapshot acquired 29 December 2026.
+
+Replicate with Python 3.10+ (standard library only):
+ python3 analyze.py /path/to/input_archives ./output
+ python3 validate.py /path/to/input_archives ./output
+ python3 summarize.py ./output
+Verify input and output SHA256 hashes. Contains information from Cricsheet
+(https://cricsheet.org/downloads/) licensed under ODC-BY 1.0
+(https://opendatacommons.org/licenses/by/1-0/). Code is original. Raw
+download archives are not redistributed. Derived aggregate files are ODC-BY 1.0.
+
+SOURCE LEDGER
+Official IPL profile, checked 30 Dec 2026: 191 matches, 5181 runs, 3671 BF,
+23 not-outs, 31.79 avg, 141.13 SR; 2026 14 matches, 477/288, 3 not-outs,
+165.63 SR. Each season's runs, balls and dismissals reconcile independently.
+https://www.iplt20.com/players/ab7a3956-c283-4d8c-a6f3-8c9c8df105ba/sanju-samson/stats
+Archive includes 190 roster appearances, including 15 rather than 16 in 2024;
+186 batting innings reconcile exactly. No unsupported explanation for missing
+appearance needed; no difference in runs or balls.
+Three 2026 high scores and player-of-match official reports:
+https://www.iplt20.com/matches/85946b61-a9ee-46fa-8061-bc03219a0198/chennai-super-kings-vs-delhi-capitals/match-details
+https://www.iplt20.com/matches/3bf1659e-2a36-4c1b-a667-36cfe36c3e1e/mumbai-indians-vs-chennai-super-kings/match-details
+https://www.iplt20.com/matches/237312/delhi-capitals-vs-chennai-super-kings
+Retention for IPL 2027: official list published Nov 18.
+https://www.iplt20.com/news/article/tata-ipl-2027-player-retentions-announced
+ICC 2026 World Cup player of tournament, 321 in 5, average 80.25, SR 199.37
+(truncation vs conventional rounding to 199.38 from 321/161).
+https://www.icc-cricket.com/tournaments/mens-t20-world-cup-2026/news/sanju-samson-adjudged-t20-world-cup-player-of-the-tournament
+India T20I squad December 4: not listed; no selection reason asserted.
+https://www.bcci.tv/news/article/indias-squads-for-muthoot-fincorp-white-ball-series-against-sl-announced
+BCCI career T20I 1842/1164, 82 matches vs archive sample 1725/1098, 78
+rostered, 70 innings. International archives withhold Afghanistan fixtures
+(https://cricsheet.org/article/explanation-for-withholding-of-afghanistani-matches/);
+we don't reconstruct missing deliveries or infer complete role splits.
+https://www.bcci.tv/players/ab7a3956-c283-4d8c-a6f3-8c9c8df105ba/sanju-samson/stats
+ODI archive only descriptive in CSV, not reported as official complete total
+without independent official corroboration.
+
+DEFINITIONS
+Stable person ID a4cc73aa. Exclude super overs, wides from batter balls, include
+non-wide no-balls as credited scorecard balls; 18 IPL career no-balls. Runs are
+batter runs; zero-batter-runs not team dot balls. Dismissals include non-striker
+runouts; exclude retired hurt/not out. Position from first batter/non-striker
+appearance (openers 1–2, middle 3–5, lower 6+). Fixed phases 1–6, 7–15, 16–20,
+not actual powerplay in shortened innings. First-ten runs per balls actually
+faced up to ten, not per ten guaranteed balls; early dismissals count fewer.
+Opening peer table includes 2026 players with >=150 balls at positions 1–2.
+
+Matched scoring baseline: for each season/phase/role group, aggregate runs and
+credited balls of EVERY other batter, exclude Samson. A target ball receives
+the peer cell's runs/ball. Sum expected runs over his actual ball mix.
+Surplus R - sum(E), adjusted SR gap 100 * surplus / actual balls. This is a
+transparent descriptive standardization, not AI, a predictive model or wins
+added. Same peer reference for stress tests removing two centuries or all
+three not-outs; not a fair ranking after selective deletion.
+Phase-only ablation uses season/phase, ignores role. Venue diagnostic also
+matches exact venue string and requires >=100 other balls in cell; report
+covered subset balls/total, not generalize to omitted balls or claim causality.
+
+5,000 innings-cluster bootstrap draws per season/role, seed 20261230; sampling
+with replacement whole observed batting innings, fixed peer reference; 2.5
+and 97.5 percentile of pooled gap. Conditional variability, does not account
+for peer estimation, selection, venue, injuries, opposition or future seasons;
+multiple comparisons not multiplicity-adjusted. 2020 highest observed estimate
+among 14 seasons, not proof of uniquely best latent ability. Venue/role/phase
+are not exhaustive adjustments. No causal conclusion from role assignment.
+
+Match result uses archive outcome winner; no decision rows excluded from
+win/loss rates but retained in totals. Player of match indicated by official
+archive award field; no assertion about awards outside batting innings.
+Working definition of a high-surplus win: a team win and >=15 contextual
+excess batter runs in that innings; chosen descriptive threshold, not official
+award or proof of winning causally. Counted alongside all wins, losses, POTM,
+and signed surplus totals; not calibrated win probability. 2026 three award
+innings all wins, only 115* crossed +15. Runs in wins vs losses reflect game
+state and match length as well as batting skill.
+
+All CSVs and summary JSON include underlying values (not rounded UI labels).
+
+Sensitivity: thresholds +10 and +20 are also supplied; default +15.
